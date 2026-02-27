@@ -8,7 +8,113 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AddEditPage">
 
+    <!-- ПРОГРАМА 19 (2 парья) -->
+    <!-- Запустить пользователя обратно к списку агентов. -->
+    <!-- Запустить на гитах под коммитом 19 лаба. -->
+
     <Grid>
-        <TextBlock Text="Онлайн магазин: Глазки-save" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <!-- Была пропущена кавычка -->
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <!-- Заменил # на Auto -->
+            <RowDefinition Height="Auto"></RowDefinition>
+            <!-- Заменил # на Auto -->
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <!-- Исправил закрывающий тег -->
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+            <TextBlock Text="Наименование" FontSize="15" Height="20" Width="150"></TextBlock>
+            <TextBox Name="TitleTextBox" Text="{Binding Title}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+            <TextBlock Text="Адрес" FontSize="15" Width="150" Height="20"></TextBlock>
+            <TextBox Name="AddressTextBox" Text="{Binding Address}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal">
+            <TextBlock Text="ФИО директора" FontSize="15" Width="150" Height="20"></TextBlock>
+            <TextBox Name="DirectorNameTextBox" Text="{Binding DirectorName}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+        <WrapPanel Grid.Row="4" 
+           Grid.RowSpan="3" 
+           Grid.Column="0" 
+           HorizontalAlignment="Left" 
+           VerticalAlignment="Center">
+            <TextBlock Text="Логотип" 
+               FontSize="15" 
+               Margin="5"/>
+            <Image Grid.Column="0" 
+           Grid.RowSpan="4" 
+           Stretch="Uniform" 
+           Margin="10" 
+           Height="100" 
+           Width="100" 
+           Source="{Binding AgentPhotoPath}" 
+           Name="LogoImage">
+            </Image>
+        </WrapPanel>
+        <StackPanel Grid.Row="7" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Name="BtnEdit" Content="Изменить" Click="BtnEdit_Click"  Margin="5"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Тип агента" FontSize="15" Width="150" Height="20"></TextBlock>
+            <ComboBox Width="100" Height="30" FontSize="15" Name="ComboType">
+                <!-- MenuItem не используется в ComboBox напрямую. Обычно используются ComboBoxItem -->
+                <ComboBoxItem Content="МФО" IsSelected="True"></ComboBoxItem>
+                <ComboBoxItem Content="ООО"></ComboBoxItem>
+                <ComboBoxItem Content="ЗАО"></ComboBoxItem>
+                <ComboBoxItem Content="МКК"></ComboBoxItem>
+                <ComboBoxItem Content="ОАО"></ComboBoxItem>
+                <ComboBoxItem Content="ПАО"></ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Приоритет" FontSize="15" Width="150" Height="20"></TextBlock>
+            <TextBox Name="PriorityTextBox" Text="{Binding Priority}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Email" FontSize="15" Width="150" Height="20"></TextBlock>
+            <TextBox Name="EmailTextBox" Text="{Binding Email}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Телефон" FontSize="15" Width="150" Height="20"></TextBlock>
+            <TextBox Name="PhoneTextBox" Text="{Binding Phone}" FontSize="15" Height="20" Width="200"></TextBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Name="Save" Content="Сохранить" Click="Save_Click"  Margin="5"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Name="Delete" Content="Удалить" Click="Delete_Click" Margin="5"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal">
+            <TextBlock Text="ИНН" FontSize="15" Width="75" Height="20"/>
+            <TextBox Name="INNTextBox" Text="{Binding INN}"  FontSize="15" Height="20" Width="200"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal">
+            <TextBlock Text="КПП" FontSize="15" Width="75" Height="20"/>
+            <TextBox Name="KPPTextBox" Text="{Binding KPP}" FontSize="15" Width="200" Height="20"/>
+        </StackPanel>
+
     </Grid>
 </Page>
